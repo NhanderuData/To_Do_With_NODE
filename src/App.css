@@ -1,0 +1,410 @@
+/* ──────────────────────────────────────────────
+   Tokens & Reset
+────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0e0f13;
+  --surface: #16181f;
+  --surface-2: #1e2029;
+  --border: rgba(255,255,255,0.07);
+  --accent: #7c5cfc;
+  --accent-soft: rgba(124,92,252,0.15);
+  --accent-hover: #9478fd;
+  --green: #22c55e;
+  --green-soft: rgba(34,197,94,0.12);
+  --red: #f43f5e;
+  --text: #eaeaf0;
+  --text-muted: #6b6f7f;
+  --text-dim: #8b8fa8;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ──────────────────────────────────────────────
+   Layout Principal
+────────────────────────────────────────────── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 48px 16px 80px;
+  background:
+    radial-gradient(ellipse 60% 40% at 50% -10%, rgba(124,92,252,0.18) 0%, transparent 70%),
+    var(--bg);
+}
+
+.container {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ──────────────────────────────────────────────
+   Cabeçalho
+────────────────────────────────────────────── */
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 4px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-icon {
+  font-size: 22px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+
+.badge-pendentes {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  background: var(--accent-soft);
+  border: 1px solid rgba(124,92,252,0.3);
+  border-radius: 999px;
+  padding: 4px 12px;
+}
+
+.badge-pendentes span:first-child {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent-hover);
+}
+
+.badge-label {
+  font-size: 12px;
+  color: var(--text-dim);
+  font-weight: 500;
+}
+
+.badge-zerado {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--green);
+  background: var(--green-soft);
+  border: 1px solid rgba(34,197,94,0.25);
+  border-radius: 999px;
+  padding: 4px 14px;
+}
+
+.header-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-left: 32px;
+}
+
+/* ──────────────────────────────────────────────
+   Formulário
+────────────────────────────────────────────── */
+.form-adicionar {
+  display: flex;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 8px 8px 16px;
+  transition: border-color 0.2s;
+}
+
+.form-adicionar:focus-within {
+  border-color: rgba(124,92,252,0.5);
+  box-shadow: 0 0 0 3px rgba(124,92,252,0.08);
+}
+
+.input-tarefa {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--text);
+  min-width: 0;
+}
+
+.input-tarefa::placeholder { color: var(--text-muted); }
+
+.btn-adicionar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, opacity 0.18s;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-adicionar svg { width: 14px; height: 14px; }
+
+.btn-adicionar:hover:not(:disabled) { background: var(--accent-hover); }
+.btn-adicionar:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ──────────────────────────────────────────────
+   Filtros
+────────────────────────────────────────────── */
+.filtros-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.filtros {
+  display: flex;
+  gap: 4px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+.filtro-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.16s;
+}
+
+.filtro-btn:hover:not(.ativo) {
+  color: var(--text);
+  background: rgba(255,255,255,0.05);
+}
+
+.filtro-btn.ativo {
+  background: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-limpar {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+
+.btn-limpar:hover {
+  border-color: var(--red);
+  color: var(--red);
+  background: rgba(244,63,94,0.06);
+}
+
+/* ──────────────────────────────────────────────
+   Lista de Tarefas
+────────────────────────────────────────────── */
+.lista-tarefas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tarefa-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 14px 14px 16px;
+  transition: border-color 0.2s, background 0.2s;
+  animation: slideIn 0.2s ease;
+}
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.tarefa-item:hover {
+  border-color: rgba(255,255,255,0.12);
+  background: var(--surface-2);
+}
+
+.tarefa-item.concluida {
+  opacity: 0.55;
+}
+
+.tarefa-item.concluida:hover { opacity: 0.7; }
+
+/* Toggle button (checkbox area + texto) */
+.toggle-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  min-width: 0;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.18s;
+  background: transparent;
+}
+
+.tarefa-item:not(.concluida) .toggle-btn:hover .checkbox {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tarefa-item.concluida .checkbox {
+  background: var(--green);
+  border-color: var(--green);
+}
+
+.checkbox svg { width: 12px; height: 10px; }
+
+.tarefa-texto {
+  font-size: 15px;
+  color: var(--text);
+  line-height: 1.4;
+  transition: all 0.2s;
+  word-break: break-word;
+}
+
+.tarefa-item.concluida .tarefa-texto {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Botão remover */
+.remover-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.remover-btn svg { width: 12px; height: 12px; }
+
+.tarefa-item:hover .remover-btn { opacity: 1; }
+
+.remover-btn:hover {
+  color: var(--red);
+  background: rgba(244,63,94,0.1);
+}
+
+/* ──────────────────────────────────────────────
+   Estado vazio
+────────────────────────────────────────────── */
+.lista-vazia {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 48px 20px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+/* ──────────────────────────────────────────────
+   Rodapé
+────────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-top: 4px;
+}
+
+/* ──────────────────────────────────────────────
+   Focus visible acessível
+────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ──────────────────────────────────────────────
+   Responsivo mobile
+────────────────────────────────────────────── */
+@media (max-width: 480px) {
+  .app { padding: 28px 12px 60px; }
+  .logo-text { font-size: 22px; }
+  .btn-adicionar span { display: none; }
+  .btn-adicionar { padding: 10px 14px; }
+  .filtros-wrapper { flex-direction: column; align-items: flex-start; }
+  .filtros { width: 100%; justify-content: space-between; }
+  .filtro-btn { flex: 1; text-align: center; }
+  .btn-limpar { width: 100%; text-align: center; }
+}
